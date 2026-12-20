@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { login, type AuthResponse } from "../api";
+import AuthLayout from "./AuthLayout";
 
 type Props = {
   onSuccess: (data: AuthResponse) => void;
@@ -17,51 +18,49 @@ export default function Login({ onSuccess, onSwitch }: Props) {
     setError("");
     setLoading(true);
     try {
-      const data = await login(email, password);
-      onSuccess(data);
+      onSuccess(await login(email, password));
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Login failed");
+      setError(err instanceof Error ? err.message : "Sign in failed");
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <form className="auth-card" onSubmit={handleSubmit}>
-      <h1>Log in</h1>
+    <AuthLayout>
+      <form className="auth-card" onSubmit={handleSubmit}>
+        <h1>Sign in</h1>
+        <p className="muted">Welcome back to HydroCore.</p>
 
-      {error && <p className="auth-error">{error}</p>}
+        {error && <p className="form-error">{error}</p>}
 
-      <label>
-        Email
-        <input
-          type="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-        />
-      </label>
+        <label>
+          Email
+          <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required />
+        </label>
 
-      <label>
-        Password
-        <input
-          type="password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-        />
-      </label>
+        <label>
+          Password
+          <input
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            autoComplete="current-password"
+            required
+          />
+        </label>
 
-      <button type="submit" disabled={loading}>
-        {loading ? "Logging in..." : "Log in"}
-      </button>
-
-      <p className="auth-switch">
-        Don't have an account?{" "}
-        <button type="button" className="link" onClick={onSwitch}>
-          Sign up
+        <button type="submit" className="btn primary block" disabled={loading}>
+          {loading ? "Signing in…" : "Sign in"}
         </button>
-      </p>
-    </form>
+
+        <p className="auth-switch">
+          New to HydroCore?{" "}
+          <button type="button" className="link" onClick={onSwitch}>
+            Create an account
+          </button>
+        </p>
+      </form>
+    </AuthLayout>
   );
 }

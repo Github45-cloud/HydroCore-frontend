@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { signup, type AuthResponse } from "../api";
+import AuthLayout from "./AuthLayout";
 
 type Props = {
   onSuccess: (data: AuthResponse) => void;
@@ -8,72 +9,87 @@ type Props = {
 
 export default function Signup({ onSuccess, onSwitch }: Props) {
   const [name, setName] = useState("");
+  const [organization, setOrganization] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [confirm, setConfirm] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (password !== confirm) return setError("Passwords do not match");
     setError("");
     setLoading(true);
     try {
-      const data = await signup(name, email, password);
-      onSuccess(data);
+      onSuccess(await signup(name, email, password, organization));
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Signup failed");
+      setError(err instanceof Error ? err.message : "Sign up failed");
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <form className="auth-card" onSubmit={handleSubmit}>
-      <h1>Sign up</h1>
+    <AuthLayout>
+      <form className="auth-card" onSubmit={handleSubmit}>
+        <h1>Create account</h1>
+        <p className="muted">Start tracking your hydropower projects.</p>
 
-      {error && <p className="auth-error">{error}</p>}
+        {error && <p className="form-error">{error}</p>}
 
-      <label>
-        Name
-        <input
-          type="text"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          required
-        />
-      </label>
+        <label>
+          Full name
+          <input type="text" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" required />
+        </label>
 
-      <label>
-        Email
-        <input
-          type="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-        />
-      </label>
+        <label>
+          Company / organization
+          <input type="text" value={organization} onChange={(e) => setOrganization(e.target.value)} autoComplete="organization" />
+        </label>
 
-      <label>
-        Password (min 6 characters)
-        <input
-          type="password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          minLength={6}
-          required
-        />
-      </label>
+        <label>
+          Email
+          <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required />
+        </label>
 
-      <button type="submit" disabled={loading}>
-        {loading ? "Creating account..." : "Sign up"}
-      </button>
+        <div className="two-col">
+          <label>
+            Password
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              minLength={6}
+              autoComplete="new-password"
+              required
+            />
+          </label>
+          <label>
+            Confirm password
+            <input
+              type="password"
+              value={confirm}
+              onChange={(e) => setConfirm(e.target.value)}
+              minLength={6}
+              autoComplete="new-password"
+              required
+            />
+          </label>
+        </div>
+        <small className="muted">At least 6 characters.</small>
 
-      <p className="auth-switch">
-        Already have an account?{" "}
-        <button type="button" className="link" onClick={onSwitch}>
-          Log in
+        <button type="submit" className="btn primary block" disabled={loading}>
+          {loading ? "Creating account…" : "Sign up"}
         </button>
-      </p>
-    </form>
+
+        <p className="auth-switch">
+          Already have an account?{" "}
+          <button type="button" className="link" onClick={onSwitch}>
+            Sign in
+          </button>
+        </p>
+      </form>
+    </AuthLayout>
   );
 }
