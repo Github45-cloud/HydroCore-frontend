@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   FileBadge,
+  FileSpreadsheet,
   FolderKanban,
   GanttChartSquare,
   HardHat,
@@ -23,6 +24,7 @@ import Forest from "./pages/Forest";
 import Contractors from "./pages/Contractors";
 import Bills from "./pages/Bills";
 import Progress from "./pages/Progress";
+import RunningBillPage from "./pages/RunningBill";
 import Documents from "./pages/Documents";
 import Notifications from "./components/Notifications";
 import ProfileMenu from "./components/ProfileMenu";
@@ -44,6 +46,7 @@ const NAV = [
   { route: "forest", label: "Forest Documents", icon: Trees },
   { route: "contractors", label: "Contractors", icon: HardHat },
   { route: "bills", label: "Running Bills & Payments", icon: Receipt },
+  { route: "runningbill", label: "Running Bill", icon: FileSpreadsheet },
   { route: "progress", label: "Work Progress", icon: GanttChartSquare },
   { route: "documents", label: "Legal & Design Docs", icon: Scale },
   { route: "users", label: "Users", icon: UsersIcon },
@@ -157,6 +160,7 @@ function Shell({ user, onLogout }: { user: User; onLogout: () => void }) {
     forest: Forest,
     contractors: Contractors,
     bills: Bills,
+    runningbill: RunningBillPage,
     progress: Progress,
     documents: Documents,
     users: UsersPage,

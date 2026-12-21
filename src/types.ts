@@ -190,6 +190,46 @@ export interface FileMeta {
   createdAt: string;
 }
 
+/** One row of a running bill: a heading (group) or a measured work item. */
+export interface BillItem {
+  id: string;
+  kind: "group" | "item";
+  /** Item number, e.g. "G", "E1", "CW2". */
+  code: string;
+  description: string;
+  unit?: string;
+  /** Quantity and rate as per the BOQ. */
+  boqQty?: number;
+  rate?: number;
+  /** Quantity claimed in earlier bills. */
+  prevQty?: number;
+  /** Quantity claimed in this bill. */
+  thisQty?: number;
+  /** Free-text remarks, written by hand. */
+  remarks?: string;
+}
+
+/** A running (RA) bill: the "Abstract of Cost" table plus its header details. */
+export interface RunningBill extends Base {
+  projectId: ID;
+  /** RA number: 1 for the 1st RA bill, 2 for the 2nd, ... */
+  raNo: number;
+  /** Display name, e.g. "2nd RA Bill". Empty means use the default from raNo. */
+  name?: string;
+  billDate?: string;
+  contractorId?: ID;
+  employer?: string;
+  contractorName?: string;
+  panNo?: string;
+  natureOfWork?: string;
+  workAmount?: number;
+  /** Percent of the BOQ total added for plumbing / electrical (default 3). */
+  plumbingPct?: number;
+  electricalPct?: number;
+  vatPct?: number;
+  items: BillItem[];
+}
+
 export interface CollectionMap {
   projects: Project;
   licenses: License;
@@ -197,6 +237,7 @@ export interface CollectionMap {
   forestMovements: ForestMovement;
   contractors: Contractor;
   bills: Bill;
+  runningBills: RunningBill;
   payments: Payment;
   tasks: Task;
   documents: DocumentRec;

@@ -1,0 +1,274 @@
+/* ---- Running Bill (abstract of cost) ---- */
+.rb-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.rb-section {
+  padding: 0;
+  overflow: hidden;
+}
+.rb-section-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  background: #f8f9fb;
+  border-bottom: 1px solid var(--line);
+}
+.rb-section-head h2 {
+  font-size: 1.05rem;
+  margin: 0;
+}
+.rb-section-head p {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+}
+.rb-step {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--navy);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+/* 1. details */
+.rb-head {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px 16px;
+  padding: 18px;
+}
+.rb-head label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.rb-head input,
+.rb-head select {
+  font-weight: 400;
+}
+.rb-head .rb-wide {
+  grid-column: span 2;
+}
+@media (max-width: 560px) {
+  .rb-head .rb-wide {
+    grid-column: auto;
+  }
+}
+
+/* 2. table */
+.rb-wrap {
+  overflow: auto;
+  max-height: calc(100vh - 260px);
+}
+.rb-table {
+  min-width: 1500px;
+  font-size: 0.85rem;
+}
+.rb-table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  text-align: center;
+  white-space: normal;
+  border-right: 1px solid var(--line);
+}
+.rb-table thead tr:nth-child(2) th {
+  top: 36px;
+}
+.rb-table th.rb-g-boq {
+  background: #eaf1fb;
+}
+.rb-table th.rb-g-qty {
+  background: #e8f6ec;
+}
+.rb-table th.rb-g-amt {
+  background: #fff4dc;
+}
+.rb-table td {
+  padding: 4px 6px;
+  border-right: 1px solid var(--line);
+  vertical-align: middle;
+}
+.rb-table .rb-desc {
+  min-width: 300px;
+  text-align: left;
+}
+.rb-add td {
+  padding: 8px 10px;
+  background: #fbfcfe;
+  border-top: 2px solid var(--line);
+}
+.rb-in {
+  width: 100%;
+  min-width: 0;
+  padding: 5px 6px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  font: inherit;
+  color: inherit;
+}
+.rb-in:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 2px var(--blue-soft);
+  outline: none;
+}
+textarea.rb-in {
+  resize: vertical;
+  line-height: 1.35;
+}
+.rb-in.num {
+  text-align: right;
+  min-width: 84px;
+}
+.rb-unit {
+  width: 64px;
+}
+.rb-calc {
+  background: #f4f6f9;
+  color: var(--ink-2);
+}
+.rb-group td {
+  background: #e3ecf8;
+  font-weight: 650;
+  border-top: 2px solid #c9d8ee;
+}
+.rb-group .rb-in {
+  font-weight: 650;
+  background: #f5f9ff;
+}
+.rb-status {
+  min-width: 180px;
+}
+.rb-in.rb-bad {
+  border-color: var(--critical);
+  background: var(--critical-bg);
+}
+.rb-title-wrap {
+  min-width: 0;
+  flex: 1 1 320px;
+}
+.rb-title {
+  width: 100%;
+  max-width: 560px;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--navy);
+  padding: 4px 10px;
+  margin-left: -10px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  background: transparent;
+}
+.rb-title:hover {
+  border-color: var(--blue);
+  background: #fff;
+}
+.rb-title:focus {
+  border: 1px solid var(--blue);
+  background: #fff;
+  box-shadow: 0 0 0 2px var(--blue-soft);
+  outline: none;
+}
+.rb-actions {
+  white-space: nowrap;
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: #fff;
+  box-shadow: 1px 0 0 var(--line);
+}
+.rb-table th.rb-act-h {
+  left: 0;
+  z-index: 3;
+}
+.rb-group .rb-actions {
+  background: #e3ecf8;
+}
+.rb-actions .icon-btn.on {
+  background: var(--blue-soft);
+  color: var(--navy);
+}
+
+/* 3. summary */
+.rb-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  padding: 18px 18px 6px;
+}
+.rb-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+}
+.rb-tile span {
+  font-size: 0.78rem;
+  color: var(--ink-2);
+  font-weight: 600;
+}
+.rb-tile strong {
+  font-size: 1.2rem;
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+.rb-tile:first-child {
+  background: var(--blue-soft);
+  border-color: transparent;
+  color: var(--navy);
+}
+.rb-summary-wrap {
+  max-height: none;
+  margin: 12px 18px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.rb-summary th.num {
+  text-align: right;
+  white-space: normal;
+}
+.rb-summary td:first-child {
+  font-weight: 600;
+}
+.rb-sub td {
+  font-weight: 700;
+  background: #f8f9fb;
+  border-top: 2px solid var(--line);
+}
+.rb-grand td {
+  font-weight: 700;
+  font-size: 1rem;
+  background: var(--blue-soft);
+  color: var(--navy);
+}
+.rb-pct-in {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 10px;
+  font-weight: 400;
+}
+.rb-pct-in .rb-in {
+  min-width: 56px;
+  width: 64px;
+}
+.rb-danger {
+  padding: 0 18px 18px;
+  display: flex;
+  justify-content: flex-end;
+}
